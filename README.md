@@ -1,3 +1,5 @@
+<img width="2172" height="724" alt="Shadowmap Network Tech Banner" src="https://github.com/user-attachments/assets/553981d9-1077-40a8-9fb9-1aa892c02400" />
+
 # ShadowMap
 
 ### Every website has a shadow.
