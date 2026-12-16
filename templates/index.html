@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOWMAP — Web Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/dist/vis-network.min.js"></script>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+            <div class="brand-name">SHADOW<span>MAP</span></div>
+            <div class="brand-sub">WEB INTELLIGENCE SYSTEM</div>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="status-dot"></span>
+        <span class="mono">SYSTEM READY</span>
+        <span class="version">v1.0.0</span>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="eyebrow">01 / NETWORK RECONNAISSANCE</div>
+        <h1>Every website has<br>a <span>shadow.</span></h1>
+        <p class="hero-desc">Reveal the hidden infrastructure behind every website. Track connections, discover third parties and expose invisible web activity.</p>
+
+        <div class="scan-box">
+            <div class="input-wrap">
+                <span class="input-prefix">↗</span>
+                <input id="urlInput" type="text" placeholder="Enter a website URL — example.com" autocomplete="url">
+                <button id="scanBtn" onclick="startScan()">ANALYZE <span>↗</span></button>
+            </div>
+            <div class="scan-meta">
+                <span>● CHROMIUM ENGINE</span>
+                <span>● LIVE NETWORK CAPTURE</span>
+                <span>● PUBLIC WEBSITES ONLY</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="results hidden">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">02 / ANALYSIS RESULTS</div>
+                <h2 id="siteTitle">Network overview</h2>
+                <p id="siteUrl" class="muted"></p>
+            </div>
+            <div id="scanStatus" class="scan-status">ANALYSIS COMPLETE</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><div class="stat-label">TOTAL REQUESTS</div><div class="stat-value" id="totalRequests">0</div><div class="stat-note">Captured network requests</div></div>
+            <div class="stat-card"><div class="stat-label">UNIQUE DOMAINS</div><div class="stat-value" id="totalDomains">0</div><div class="stat-note">Distinct hosts contacted</div></div>
+            <div class="stat-card"><div class="stat-label">THIRD PARTIES</div><div class="stat-value cyan" id="thirdParties">0</div><div class="stat-note">External domains</div></div>
+            <div class="stat-card"><div class="stat-label">KNOWN TRACKERS</div><div class="stat-value violet" id="trackers">0</div><div class="stat-note">Keyword-based detection</div></div>
+        </div>
+
+        <div class="panel graph-panel">
+            <div class="panel-heading">
+                <div><div class="panel-title">NETWORK TOPOLOGY</div><div class="panel-sub">VISUAL MAP OF OBSERVED CONNECTIONS</div></div>
+                <div class="legend"><span class="legend-target"></span> TARGET <span class="legend-third"></span> THIRD PARTY</div>
+            </div>
+            <div id="network"></div>
+            <div class="graph-footer"><span>● OBSERVED CONNECTIONS</span><span id="domainCount">0 NODES</span></div>
+        </div>
+
+        <div class="two-columns">
+            <div class="panel">
+                <div class="panel-heading"><div><div class="panel-title">EXTERNAL DOMAINS</div><div class="panel-sub">HOSTS CONTACTED BY THE PAGE</div></div></div>
+                <div id="domainList" class="data-list"></div>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><div><div class="panel-title">TRACKER DETECTION</div><div class="panel-sub">KNOWN TRACKER SIGNATURES</div></div></div>
+                <div id="trackerList" class="data-list"></div>
+            </div>
+        </div>
+
+        <div class="panel request-panel">
+            <div class="panel-heading">
+                <div><div class="panel-title">REQUEST EXPLORER</div><div class="panel-sub">RAW NETWORK REQUESTS CAPTURED DURING SCAN</div></div>
+                <input id="requestSearch" class="search-input" placeholder="Filter requests..." oninput="filterRequests()">
+            </div>
+            <div class="table-wrap">
+                <table><thead><tr><th>DOMAIN</th><th>RESOURCE</th><th>METHOD</th><th>URL</th></tr></thead><tbody id="requestRows"></tbody></table>
+            </div>
+        </div>
+
+        <div id="errorPanel" class="panel error-panel hidden">
+            <div class="panel-title">SCAN NOTES</div>
+            <div id="errorList"></div>
+        </div>
+    </section>
+    <div id="loading" class="loading hidden"><div class="loader"></div><div>OBSERVING NETWORK ACTIVITY</div><p>Launching browser · Capturing requests · Mapping domains</p></div>
+</main>
+
+<footer><span>SHADOWMAP © 2026</span><span>WEB INTELLIGENCE / BUILT FOR TRANSPARENCY</span></footer>
+<script src="/static/script.js"></script>
+</body>
+</html>
