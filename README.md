@@ -1,6 +1,25 @@
 <img width="2172" height="724" alt="Shadowmap Network Tech Banner" src="https://github.com/user-attachments/assets/553981d9-1077-40a8-9fb9-1aa892c02400" />
 
-# ShadowMap
+# ShadowMap PREVIEW
+## Preview
+
+### Network topology
+
+Real browser-observed connections from a scan of The Guardian.
+
+<img width="934" height="474" alt="Screenshot 2026-12-16 144400" src="https://github.com/user-attachments/assets/eb2c257c-e001-4ec9-b31c-e66a00908b09" />
+
+
+*One website. Multiple external connections. Captured and visualized by ShadowMap.*
+
+### What you're seeing
+
+- **Target:** `www.theguardian.com`
+- **External domains:** 5
+- **Observed nodes:** 6
+- **Observed connections:** 5
+- **Tracker signature:** `ophan.theguardian.com`
+
 
 ### Every website has a shadow.
 
